@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,url,tikz}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\eps}{\varepsilon}\newcommand{\dl}{\delta}\newcommand{\ub}{\bar u}\newcommand{\Dm}{\mathcal D}\newcommand{\Tr}{\mathcal T}
+\newcommand{\sK}{\sqrt K}\newcommand{\mB}{m_{\mathrm B}}\newcommand{\mA}{m_{\mathrm A}}\newcommand{\rA}{r_{\mathrm A}}\newcommand{\sA}{s_{\mathrm A}}
+\newcommand{\psA}{\psi_{\mathrm A}}\newcommand{\hA}{h_{\mathrm A}}\newcommand{\TA}{T_{\mathrm A}}\newcommand{\muA}{\mu_{\mathrm A}}\newcommand{\vend}{v_{\mathrm{end}}}\newcommand{\vf}{v_{\mathrm f}}\newcommand{\sff}{s_{\mathrm f}}
+\numberwithin{equation}{section}
+\emergencystretch=1.8em
+\title{\vspace{-14mm}Evaporating solutions of the spherically symmetric\\ Einstein--Polyakov equations: existence up to the critical radius\\ and the mass-loss law with explicit error bounds}
+\author{Arhan Canli\\[2pt]\small Quantavane\\\small\texttt{arhan@quantavane.com}}
+\date{Preprint, version 1.0, 31 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study a known model of semiclassical gravity: the spherically symmetric Einstein equation whose only source, besides a collapsing shell of light of mass $M$, is the two-dimensional stress tensor of Polyakov, Davies, Fulling and Unruh for $N$ massless fields, divided by $4\pi r^2$. The model and its numerical solution go back to Lowe and to Parentani and Piran, formal expansions to Ho, Matsuo and Yokokura and to Djordjevi\'c and Radovanovi\'c. We give proofs, with $K=N\hbar/12\pi$ and $G=c=1$. For every $M>0$ there is a unique exact solution for $r>\sK$, as long as its apparent horizon stays outside $r=\sK$. There is exactly one apparent horizon; it is time-like, shrinks all the time, and comes as close to $r=\sK$ as we like. The sphere $r=\sK$ is a curvature singularity inside the trapped region from the start. For $M\ge11\sK$ the solution contains a piece of future null infinity on which the Bondi mass falls from $M$ to $11\sK$, and
+\[ \frac{d\mB}{d\ub}=-\frac{K}{64\,\mB^2}\,(1+\eps),\qquad |\eps|\le\frac{6.4\,K}{\mB^2}\qquad\text{for Bondi times }\ \ub\ge9M\ln\frac{40M^2}{K},\]
+with an explicit bound for the transient before; $\ub=0$ is the light ray that leaves the shell at the radius of about $4M$. In advanced time the mass $\mA$ of the apparent horizon obeys the same law up to a redshift factor $e^{\psA}$ close to $1$, with its own error bound. We also find the next order: a factor $1-K/8\mB^2$ at infinity, and $1+3K/8\mA^2$ at the horizon for the rate divided by $e^{\psA}$. The model has no angular modes, no scattering and no terms with four derivatives. Nothing is claimed about the full semiclassical Einstein equation, about the end of the process, or about quantum information.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+\subsection{The model}
+Write a spherically symmetric metric as
+\begin{equation}\label{metric}
+g=-e^{2\rho}\,du\,dv+r^2\,d\Omega^2,\qquad r_u<0,
+\end{equation}
+where $r,\rho$ are functions of $u,v$, and subscripts are derivatives. Let $K>0$ be a constant. The equation is $G_{ab}=8\pi T_{ab}$ with
+\begin{equation}\label{source}
+\begin{gathered}
+T_{ab}=\frac{\tau_{ab}}{4\pi r^2}\ \ (a,b\in\{u,v\}),\qquad T_{\theta\theta}=0,\\
+\tau_{uv}=-K\rho_{uv},\qquad \tau_{uu}=K(\rho_{uu}-\rho_u^2),\qquad \tau_{vv}=K(\rho_{vv}-\rho_v^2)+M\,\dl(v).
+\end{gathered}
+\end{equation}
+The terms with $K$ are the mean stress tensor of $N$ free massless scalar fields on the two-dimensional metric $-e^{2\rho}du\,dv$, with $K=N\hbar/12\pi$ in units $G=c=1$; its trace is $\frac K2$ times the two-dimensional scalar curvature \cite{DFU,Pol}. The term with $M$ is a thin shell of ingoing light that moves along $v=0$. Written out, the equation is
+\begin{align}
+&r_{uu}-2\rho_ur_u=-\tau_{uu}/r,\qquad r_{vv}-2\rho_vr_v=-\tau_{vv}/r,\label{uuvv}\\
+&r\,r_{uv}+r_ur_v+\tfrac14e^{2\rho}=\tau_{uv},\qquad r\,\rho_{uv}+r_{uv}=0.\label{uv}
+\end{align}
+For $v<0$ the metric is flat, $r=(v-u)/2$, $\rho=0$; $r$ and $\rho$ are continuous at $v=0$. That $\tau_{uu}$ and $\tau_{vv}$ contain no further function of $u$ or of $v$ is the choice of the quantum state: vacuum at past null infinity, where $u$ and $v$ are inertial coordinates. All equations keep their form under $r,u,v,M\to\lambda r,\lambda u,\lambda v,\lambda M$, $K\to\lambda^2K$, so only $M/\sK$ matters. For $N$ fields $\sK=0.163\sqrt N$ Planck lengths.
+
+This is a \emph{model}. The fields have no angular modes, nothing is scattered back by the curvature, the tangential pressure is put equal to zero by hand, and the terms with four derivatives of the metric, which are the main difficulty of the semiclassical Einstein equation, are absent. What remains is the back-reaction: the radiation is produced by the metric, and the metric changes because of the radiation, over a time of the order $M^3/K$ that is long compared with $M$. The question is whether the usual argument (compute the rate on a metric that does not change, then change the mass accordingly) can be turned into a theorem on exact solutions, with numbers.
+
+\subsection{Results}
+Let $m(u,v)$ be the Hawking mass, $1-2m/r=-4e^{-2\rho}r_ur_v$. We label outgoing light rays by $s:=-u/2$, the radius at which they meet the shell. A \emph{solution} is a pair $r,\rho$, smooth for $v>0$ up to $v=0$, with $r>\sK$, that satisfies (\ref{uuvv}), (\ref{uv}) for $v>0$, is equal to $r=s,\rho=0$ at $v=0$, and is normalised at past null infinity as follows: for $v$ in bounded sets $m\to M$, $\psi\to0$ and $s^2\tau_{uu}/r_u^2$ is bounded for $s\to\infty$, where $e^{2\rho}=-2r_ue^{\psi}$. (By the equations of Lemma~\ref{red} this implies $r=\frac{v-u}2+O(\frac1u)$ and $e^{2\rho}=1+O(\frac1{u^2})$ for $u\to-\infty$, the conditions of \cite{Va}.) We put
+\begin{equation}\label{names}
+f=1-\frac{2m}r,\qquad a=\frac1{r^2-K},\qquad h=\Bigl(1-\frac K{r^2}\Bigr)^{1/2},\qquad\mu=h\,m,
+\end{equation}
+and an index A denotes the value at the apparent horizon $r=\rA(v)$; $\mA=\rA/2$ is its Hawking mass.
+
+\begin{theorem}[every mass]\label{T1}
+Let $K>0$, $M>0$. There are $\vend\in(0,\infty]$ and a unique solution on $\{0<v<\vend,\ r>\sK\}$ with the following properties.
+\begin{enumerate}
+\item[\textup{(a)}] For each $v$ there is exactly one sphere $r=\rA(v)$ with $r_v=0$. The spheres inside it are trapped, those outside are not. $\rA(0+)=(4M^2+K)^{1/2}$. The surface $r=\rA(v)$ is smooth, time-like and shrinks:
+\begin{equation}\label{rAprime}
+\rA'(v)=-3K\,\hA\,e^{-\psA}\int_{\rA}^\infty h\,e^{2\psi}f\,m\,a^2\,dr<0 .
+\end{equation}
+\item[\textup{(b)}] $\rA(v)\to\sK$ for $v\to\vend$, and each radius $(1+\dl)\sK<\rA(0+)$ is reached at a finite $v$.
+\item[\textup{(c)}] $T_{uu}>0$ everywhere for $v>0$, and $T_{vv}<0$ for $r\ge\rA(v)$.
+\item[\textup{(d)}] The scalar curvature of $g$ is $-4K\,a\,m/r^3$. For every $v\in(0,\vend)$ it tends to $-\infty$ for $r\to\sK$.
+\end{enumerate}
+\end{theorem}
+
+So the solution covers the flat part and, behind the shell, everything outside $r=\sK$ until the horizon arrives there, for all retarded times that occur. By (d) the sphere $r=\sK$ is a singularity that is hidden in the trapped region \emph{from the moment at which the shell reaches this radius}. It is not something that appears at the end. That the equations degenerate at this radius was seen by Lowe \cite{Lo}, who expected a curvature singularity there in general, and by Parentani and Piran \cite{PP}. Directly behind the shell the singularity was found in \cite{Va} and, with an exact formula, in \cite{DR}; (d) adds the proof for all later $v$. Rays with $s\le\sK$, that is the last part of the way of the shell and the centre after its arrival, are not covered. We do not know whether $\vend$ is finite; the numerical work \cite{Lo,PP} and our own say that it is.
+
+\begin{theorem}[mass loss]\label{T2}
+Let $M\ge11\sK$. Let $\vf$ be the time with $\rA(\vf)=22\sK$, that is $\mA=11\sK$, and $\sff$ the ray that crosses the apparent horizon at $\vf$. The solution of Theorem~\ref{T1}, continued along the outgoing rays if $\vend$ is finite, exists on
+\[\Dm=\{0\le v\le\vf,\ r\ge10\sK\}\cup\{\text{all rays }s\ge\sff,\ \text{all }v\ge0\},\]
+and the rays $s\ge\sff$ reach future null infinity. On $\Dm$ let $S(r;m)=\frac1{16m^2}\bigl(1+2x+3x^2\bigr)$ with $x=2m/r$, $j=-2r_u$, $\Phi=\tau_{uu}/r_u^2$, and $m=m(v,r)$ the local mass.
+\begin{enumerate}
+\item[\textup{(a)}] $\Phi=K\,S(r;m)-\Tr+P_1$ with $|P_1|\le K^2\bigl(\tfrac{0.39}{m^4}+\tfrac2{r^4}\bigr)$ and the transient $\Tr=K\,S(s;m(0,s))\,\frac{h(s)}{h(r)\,j^2}$. For $r\le4m$ one has $\Tr\le3K\,S(r;m)\,e^{-v/9M}$.
+\item[\textup{(b)}] $0\le-\psi\le\bigl(1.31+1.04\ln(m/\sK)\bigr)K/m^2$ for $r\ge\rA(v)$. For $r<\rA(v)$ the same holds with $m$ replaced by $\mA$ and with $0.77\,K/r^2$ added.
+\item[\textup{(c)}] \textup{(At future null infinity.)} Let $\ub$ be Bondi's time, $\ub=0$ on the ray that starts at $s=4m(0,s)$, and $\mB(\ub)$ the Bondi mass. For $0\le\ub\le\ub(\sff)$
+\begin{align}
+&\Bigl|\frac{d\mB}{d\ub}+\frac K{64\mB^2}\Bigr|\le\frac{K^2}{10\,\mB^4}+\frac K{10M^2}\,e^{-\ub/9M},\label{c1}\\
+&M-0.38\,\frac KM\le\mB(0)\le M,\qquad\Bigl|\mB(\ub)^3-M^3+\frac{3K}{64}\,\ub\Bigr|\le25\,KM .\label{c2}
+\end{align}
+In particular, for all $\ub$ in this range with $\ub\ge9M\ln(40M^2/K)$,
+\begin{equation}\label{c3}
+\frac{d\mB}{d\ub}=-\frac K{64\,\mB^2}\,(1+\eps),\qquad|\eps|\le\frac{6.4\,K}{\mB^2}.
+\end{equation}
+At $\ub(\sff)$ the Bondi mass is below $11\sK$ and above $10.8\sK$.
+\item[\textup{(d)}] \textup{(At the apparent horizon.)} For all $0<v\le\vf$, without any transient,
+\begin{equation}\label{d}
+\Bigl|\frac{d\mA}{dv}+\frac K{64\mA^2}\,e^{\psA}\Bigr|\le\frac{K^2}{55\,\mA^4}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The rate $K/64m^2$ is $\frac\pi{12}N\Theta^2/\hbar$ at Hawking's temperature $\Theta=\hbar/8\pi m$, that is thermal radiation of $N$ fields in one space dimension. The two laws speak about two masses and two clocks: (c) about the Bondi mass and a time that is normalised at \emph{future} null infinity, (d) about the Hawking mass of the apparent horizon and the time $v$ that is normalised at \emph{past} null infinity; this is where the factor $e^{\psA}$ comes from. By (b), near the hole the metric is the Schwarzschild metric of the momentary mass up to relative errors of the order $K\ln(m/\sK)/m^2$. For $M=11\sK$ itself (\ref{c3}) is empty, because the mass is below $11\sK$ before the transient has died out; it has content for $M\ge11.2\sK$. For $N=1$ the number $11\sK$ is $1.8$ Planck masses. This is a statement about the equations of the model; it does not mean that the model is a good description of nature at such masses.
+
+\begin{theorem}[next order]\label{T3}
+Let $M\ge11\sK$ and $Q(x)=-1-2x+2x^2+5x^3+7x^4$. There is an absolute constant $C$, which we do not compute, such that on $\Dm$
+\begin{equation}\label{next}
+\begin{gathered}
+\Bigl|\Phi-K\,S(r;m)-\frac{K^2Q(2m/r)}{128\,m^4}+\Tr'\Bigr|\le C\,K^3\Bigl(\frac1{m^6}+\frac1{r^6}\Bigr),\\
+\Tr'=\Bigl[K\,S(r;m)+\frac{K^2Q(2m/r)}{128\,m^4}\Bigr]_{r=s,\ m=m(0,s)}\,\frac{h(s)}{h(r)\,j^2}.
+\end{gathered}
+\end{equation}
+Consequently, for $0\le\ub\le\ub(\sff)$ and for $0<v\le\vf$, respectively,
+\begin{align}
+\frac{d\mB}{d\ub}&=-\frac K{64\,\mB^2}\Bigl(1-\frac K{8\,\mB^2}+\eps_1\Bigr),&|\eps_1|&\le C\Bigl(\frac{K^2}{\mB^4}+e^{-\ub/9M}\Bigr),\label{n1}\\
+\frac{d\mA}{dv}&=-\frac K{64\,\mA^2}\,e^{\psA}\Bigl(1+\frac{3K}{8\,\mA^2}+\eps_2\Bigr),&|\eps_2|&\le C\Bigl(\frac{K^2}{\mA^4}+\frac K{v^2}\Bigr).\label{n2}
+\end{align}
+\end{theorem}
+The two corrections have different signs because masses and clocks are different; Section~\ref{sec:cons} shows that each of them implies the other. Since $e^{\psA}$ itself differs from $1$ by a term of the order $K\ln(m/\sK)/m^2$, the number $\frac38$ belongs to the rate divided by $e^{\psA}$, not to $d\mA/dv$ alone.
+
+For smaller masses there is still a piece of future null infinity.
+\begin{proposition}\label{P4}
+Let $M\ge0.98\sK$, so that $\rA(0+)\ge2.2\sK$, and let $s_1$ be a ray that crosses the apparent horizon at a radius $r_c\ge2.2\sK$. The solution, continued in the same way, exists on all rays $s\ge s_1$ for all $v\ge0$. These rays reach future null infinity, and the Bondi mass there is positive and strictly decreasing in Bondi's time.
+\end{proposition}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}[x=0.074cm,y=0.78cm]
+\fill[black!9] (0,1) -- plot coordinates {(0,4.123)(12.5,4.027)(24.9,3.925)(37.9,3.814)(50.4,3.701)(62.8,3.581)(75.8,3.448)(88.3,3.310)(101.2,3.153)(113.7,2.986)(126.2,2.798)(139.1,2.571)(151.6,2.306)(160.1,2.081)(164.6,1.939)} -- (164.6,1) -- cycle;
+\draw[->] (0,0.4) -- (176,0.4) node[right] {$v$}; \draw[->] (0,0.4) -- (0,8.6) node[left] {$r$};
+\foreach \v in {50,100,150} \draw (\v,0.4) -- (\v,0.28) node[below] {\small\v}; \foreach \r in {1,2,4,6,8} \draw (0,\r) -- (-1.5,\r) node[left] {\small\r};
+\draw[thick,dashed] (0,1) -- (172,1);
+\draw[very thick] plot coordinates {(0,4.123)(12.5,4.027)(24.9,3.925)(37.9,3.814)(50.4,3.701)(62.8,3.581)(75.8,3.448)(88.3,3.310)(101.2,3.153)(113.7,2.986)(126.2,2.798)(139.1,2.571)(151.6,2.306)(160.1,2.081)(164.6,1.939)};
+\begin{scope}[thin]
+\draw plot coordinates {(0,3.6)(1.7,3.45)(3.3,3.25)(5,2.971)(6.3,2.673)(7.1,2.398)(8,2.006)(8.4,1.717)(8.8,1.219)};
+\draw plot coordinates {(0,3.9)(3.1,3.789)(6.1,3.627)(8.4,3.449)(10.7,3.191)(12.2,2.94)(13.8,2.575)(15.3,1.943)(16.1,1.219)};
+\draw plot coordinates {(0,4.05)(6.6,3.98)(13.1,3.883)(19.7,3.722)(24.6,3.497)(27.9,3.232)(31.2,2.745)(32.9,2.296)(34.5,1.219)};
+\draw plot coordinates {(0,4.3)(4.8,4.45)(9.6,4.72)(14.4,5.158)(19.2,5.801)(23.9,6.664)(28.7,7.738)(32,8.56)};
+\draw plot coordinates {(0,5)(4,5.442)(8.1,6.036)(12.1,6.786)(16.2,7.686)(20.2,8.722)};
+\draw plot coordinates {(20.4,3.962)(26.7,3.989)(33,4.109)(39.3,4.408)(45.6,4.998)(51.9,5.963)(58.1,7.315)(62.8,8.55)};
+\draw plot coordinates {(45.4,3.747)(51.5,3.777)(57.6,3.909)(63.7,4.237)(69.8,4.875)(76,5.895)(82.1,7.291)(86.7,8.55)};
+\draw plot coordinates {(70.3,3.506)(76.2,3.539)(82.1,3.688)(88,4.055)(93.9,4.754)(99.8,5.836)(105.7,7.275)(110.2,8.55)};
+\draw plot coordinates {(95.3,3.227)(100.9,3.266)(106.5,3.44)(112.2,3.862)(117.8,4.637)(123.4,5.789)(129.1,7.268)(133.3,8.55)};
+\draw plot coordinates {(115.2,2.965)(120.6,3.01)(126,3.213)(131.3,3.698)(136.7,4.55)(142.1,5.765)(147.5,7.272)(151.5,8.55)};
+\draw plot coordinates {(135.1,2.645)(139.4,2.683)(143.7,2.845)(147.9,3.212)(152.2,3.841)(156.5,4.732)(160.7,5.845)(165,7.132)};
+\end{scope}
+\node at (70,2.0) {\small trapped}; \node[above] at (112,1.02) {\small $r=\sK$, singular}; \node at (152,1.55) {\small $\rA(v)$}; \draw[thin,->] (154,1.75) -- (157,2.12);
+\end{tikzpicture}
+\caption{The solution for $M=2\sK$ (numerical, units $\sK$): the apparent horizon (thick), outgoing light rays (thin) and the singular radius (dashed). Rays cross the horizon only outwards. Shaded: trapped spheres.}\label{fig}
+\end{figure}
+
+\subsection{What was known}\label{sec:known}
+\emph{The model, its physical picture and the leading rate are not ours.} The stress tensor is due to Davies, Fulling and Unruh \cite{DFU}, who evaluated it in a two-dimensional model of collapse; it is the tensor of Polyakov's action \cite{Pol}. Bardeen \cite{Ba} and Hiscock \cite{Hi1,Hi2} studied black holes with slowly changing mass, Hiscock with this tensor on prescribed Vaidya metrics. Callan, Giddings, Harvey and Strominger \cite{CGHS} used it to include the back-reaction in a two-dimensional dilaton gravity. Russo, Susskind and Thorlacius \cite{RST} found a version of that model that can be solved exactly; exact evaporating solutions of a two-dimensional model are therefore known since 1992. In these models the temperature does not depend on the mass.
+
+Lowe \cite{Lo} introduced the model (\ref{source}) as the reduction of the Einstein action to two dimensions with matter of the CGHS type, with the same shell of light and the same flat data on it. He found the critical radius, computed solutions numerically, and saw the apparent horizon meet the singularity after a finite proper time; he remarks that the model ``seems even more difficult than the CGHS model to treat analytically''. Lowe and O'Loughlin \cite{LOL} studied related models in which the evaporation ends in a stable state, Trivedi \cite{Tr} the quantum corrections to extremal holes in such a model. Parentani and Piran \cite{PP} posed the four-dimensional equations (\ref{source}) with a pulse of light instead of a thin shell, solved them numerically up to the critical radius, and found $\dot M\propto-M^{-2}$ and a horizon that is time-like after the collapse. (The coefficient printed in their (10) is twice ours. With their equation (6), which is ours, one gets $\frac1{64}$, in agreement with \cite{HMY,Va} and with our program.) Ayal and Piran \cite{AP} added a classical scalar field and studied its collapse numerically, Sorkin and Piran \cite{SP} a charge.
+
+Ho and Matsuo \cite{HM}, for a star that has already collapsed, and Ho, Matsuo and Yokokura \cite{HMY}, for the same shell, treated the same equations analytically, by expansions in $K$ in several regions that are matched. They obtain the leading law, in their notation $\dot a=-\kappa/8a^2$ with $a=2m$, $\kappa=K$, and describe the region deep inside. They assume that derivatives in $u$ are of the order $\kappa$, and check this for consistency; error bounds or an existence proof are not their aim, and the correction to the rate (their $\beta_1$) is left open. Theorem~\ref{T2} justifies their leading law for the exact solution, with numbers. Closest to our setting is the paper of Djordjevi\'c and Radovanovi\'c \cite{DR}: the same equations for one field, with the same shell and the same flat data, solved to first order in $\hbar$ by explicit series, after earlier work of Buri\'c and Radovanovi\'c \cite{BR} on the one-loop geometry of an evaporating hole. They find $\rA^2=4M^2+K$ on the shell and, in our notation, $\rA=2M\bigl[1+\frac K{16M^2}\bigl(2-\frac v{4M}\bigr)\bigr]$. This is the rate $K/64M^2$ with the initial mass, so it describes times that are short compared with $M^3/K$. Extended to the end it gives the time $64M^3/K$, three times the value $64M^3/3K$ that belongs to the law with the momentary mass; the authors say that perturbation theory breaks down there. Existence, error bounds and the next order of the rate are not treated.
+
+Varadarajan \cite{Va} derived the equations from a scalar field with a special coupling and formulated the problem with a regular centre. He shows that the horizon is time-like and shrinks where $T_{vv}<0$ (after Ashtekar and Krishnan \cite{AK}), gives $\rA^2=4M^2+K$ behind a thin shell, argues that $r=\sK$ is singular for generic data, states without proof that the equations can be solved uniquely as long as they are regular, and derives a balance law at infinity from two assumptions on the asymptotic form of the metric. He asks for an understanding of why the rate at the horizon agrees with the rate at infinity. Here both follow from one estimate, (a) of Theorem~\ref{T2}. What we add to the statement on the horizon is the sign of $T_{vv}$, for every mass and all the time.
+
+In the CGHS model Ori \cite{Or} constructed an approximate analytic solution. From it he derived the first correction of the rate for finite mass (in notes cited in \cite{DO}); Dori and Ori \cite{DO} confirmed it numerically, and Levi and Ori \cite{LO} computed the correction for static holes. Ashtekar, Pretorius and Ramazano\u{g}lu \cite{APR} found universal properties of the evaporation in precise numerical work. With the tensor (\ref{source}) and other states or sources, static solutions without a horizon were found by Fabbri, Farese, Navarro-Salas, Olmo and Sanchis-Alepuz \cite{FFN} and by Arrechea, Barcel\'o, Carballo-Rubio and Garay \cite{ABCG}; holes with an inner horizon were studied by Barcel\'o, Boyanov, Carballo-Rubio and Garay \cite{BBCG} and by Boyanov, Hilditch and Semi\~ao \cite{BHS}. Barcel\'o, Liberati, Sonego and Visser \cite{BLSV} discuss when semiclassical collapse leads to a trapping horizon at all. Kain \cite{Kai} evolves quantum-corrected static solutions numerically. The book of Fabbri and Navarro-Salas \cite{FN} is an introduction to this circle of models. Recent numerical work of Lowe and Thorlacius \cite{LT1,LT2} uses an action with four derivatives and finds an instability late in the process, which the present model cannot show.
+
+For the semiclassical equation with a four-dimensional field Massar \cite{Mas} derived Hawking's law with the back-reaction; in the words of his abstract, ``it is proven that the mass \dots\ decreases according to Hawking's law''. The argument is one of self-consistency: the stress tensor is supposed to resemble the one without back-reaction, the metric is then found to change slowly, and corrections are given as orders of magnitude, without error bounds. Abdolrahimi, Page and Tzounis \cite{APT} constructed an approximate metric of an evaporating hole to first order. Theorems on the semiclassical Einstein equation itself exist in cosmology, for example by Pinamonti and Siemssen \cite{PS} and by Meda, Pinamonti and Siemssen \cite{MPS}; the initial value problem in general is discussed by Ju\'arez-Aubry, Kay, Miramontes and Sudarsky \cite{JKMS}. We found no earlier theorem on existence, or with error bounds, for (\ref{uuvv}), (\ref{uv}). The search was limited; Section~\ref{sec:search} says where we looked.
+
+\subsection{How the proof works}
+The equations reduce to one transport equation for $\Phi=\tau_{uu}/r_u^2$ along outgoing rays, coupled to two integrations in $r$ (Lemma~\ref{red}). The equation for $\mu$ alone shows that there is at most one apparent horizon. The source of the transport equation has the sign of the mass, so $\Phi>0$ as long as the mass is positive. With this sign the reduced mass $\mu$ has its minimum at the horizon; so the mass stays positive, and the ingoing flux at the horizon is negative. This gives Theorem~\ref{T1} without any smallness. For large mass the coefficient $2m/r^2$ in the transport equation makes the memory of $\Phi$ short, a few $m$ near the hole. The function $KS(r;m)$ solves the static equation, and an explicit comparison function shows that $\Phi$ follows $KS$ with the momentary, local mass. The long time $M^3/K$ never enters, because errors are damped and not added up.
+
+\section{The reduced system}\label{sec:red}
+We use $v$ and $r$ as coordinates for $v>0$, with derivatives $\partial_v,\partial_r$, and
+\[D:=\frac{\partial}{\partial v}\Big|_u=\partial_v+\tfrac12e^{\psi}f\,\partial_r,\qquad j:=\frac{\partial r}{\partial s}=-2r_u,\qquad T:=K(\rho_{vv}-\rho_v^2),\qquad \Phi=\frac{\tau_{uu}}{r_u^2}.\]
+Then $g=-e^{2\psi}f\,dv^2+2e^{\psi}dv\,dr+r^2d\Omega^2$, and $e^{2\rho}=j\,e^{\psi}$.
+
+\begin{lemma}\label{red}
+Every solution satisfies, for $v>0$,
+\begin{align}
+\text{\textup{(A)}}\quad&\psi_r=\Phi/r,\ \ \psi\to0\ (r\to\infty);\qquad\quad\text{\textup{(B)}}\quad\mu_r=\tfrac12\,h\,f\,\Phi,\ \ \mu\to M\ (r\to\infty);\notag\\
+\text{\textup{(C)}}\quad&D\Phi=e^{\psi}a\Bigl\{3K\,a\,m-\Bigl(2m+\frac{Kf}{2r}\Bigr)\Phi\Bigr\},\quad\Phi=0\ \text{at}\ v=0;\label{C}\\
+\text{\textup{(R)}}\quad&Dr=\tfrac12e^{\psi}f,\ \ D\ln j=e^{\psi}a\,m,\quad r=s,\ j=1\ \text{at}\ v=0;\notag\\
+\text{\textup{(D)}}\quad&D\mu=e^{-\psi}h\,T;\qquad\text{\textup{(E)}}\quad(hT)_r=\tfrac32K\,h\,e^{2\psi}f\,m\,a^2,\ \ hT\to0\ (r\to\infty).\notag
+\end{align}
+Conversely, functions with \textup{(A)}, \textup{(B)}, \textup{(C)}, \textup{(R)} and with $s^2\Phi$ bounded for bounded $v$ give a solution.
+\end{lemma}
+\begin{proof}
+The second equation (\ref{uv}) in the first gives $(r^2-K)\rho_{uv}=r_ur_v+\frac14e^{2\rho}=e^{2\rho}m/2r$. With $q:=am/r$,
+\begin{equation}\label{rhouv}
+\rho_{uv}=\tfrac12e^{2\rho}q,\qquad r_{uv}=-\tfrac12e^{2\rho}am=r_u\,e^{\psi}am,
+\end{equation}
+which is the equation for $j$. By definition $r_v=\frac12e^{\psi}f$. As $2\rho_u=r_{uu}/r_u+\psi_u$, the first equation (\ref{uuvv}) reads $r_u\psi_u=\tau_{uu}/r$, that is (A). From $r_{uv}=r_u\partial_r(\frac12e^\psi f)$ we get $\frac12f\psi_r+m/r^2-m_r/r=am$, so $m_r=\frac12f\Phi-Kam/r$; with $h_r=hKa/r$ this is (B). In two dimensions $\tau$ is conserved identically,
+\begin{equation}\label{cons}
+\partial_v\tau_{uu}=-e^{2\rho}\partial_u(e^{-2\rho}\tau_{uv})=\tfrac K2e^{2\rho}q_u=-Kr_u^2e^{\psi}q_r ,\qquad \partial_uT=\tfrac K2e^{2\rho}Dq,\quad T_r=-Ke^{\psi}Dq .
+\end{equation}
+So $D\Phi=-2e^\psi am\,\Phi-Ke^\psi q_r$. With $(a/r)_r=-(3r^2-K)a^2/r^2$ and the formula for $m_r$,
+\begin{equation}\label{qr}
+q_r=\frac{af\Phi}{2r}-3ma^2,
+\end{equation}
+which gives (C). From $f=-4e^{-2\rho}r_ur_v$ and the second equation (\ref{uuvv}), $Df=-\frac2re^{-\psi}T+e^{\psi}f\,am$, hence
+\begin{equation}\label{Dmm}
+Dm=e^{-\psi}T-\tfrac12e^{\psi}f\,\frac{Kam}r ,
+\end{equation}
+and $Dh=\frac12e^\psi f\,hKa/r$ gives (D). Then $Dq=\frac are^{-\psi}T-\frac32e^\psi fma^2$, and (\ref{cons}) becomes $T_r=-\frac{Ka}rT+\frac32Ke^{2\psi}fma^2$, which is the first part of (E). So $hT$ has a limit $T_\infty(v)$ for $r\to\infty$, uniformly for bounded $v$. Integrate (D) along the ray $s$ and let $s\to\infty$: $\int_0^vT_\infty\,dv'=\lim(\mu(v)-\mu(0))=M-M=0$ for all $v$. So $T_\infty=0$. At $v=0$ we have $r=s$, $\rho=0$, so $\Phi=0$, $j=1$, $\psi=0$, and (B) gives $\mu=M$ there.
+
+\emph{Converse.} Define $\rho$ by $e^{2\rho}=je^\psi$ and $u=-2s$. By (A), (B), $\partial_r(\frac12e^\psi f)=e^\psi am$. So $[\partial_r,D]=e^\psi am\,\partial_r$, $r_s-j$ stays zero, and $r_{uv}=r_ue^\psi am$. Using $D\Phi=-2e^\psi am\Phi-Ke^\psi q_r$ and (\ref{qr}),
+\[\partial_r(2\rho_v)=\partial_r(D\psi+e^\psi am)=e^\psi\Bigl\{-\frac{f\Phi}{2r^2}+q+\Bigl(r-\frac Kr\Bigr)q_r\Bigr\}=-2e^\psi q .\]
+Hence $\rho_{uv}=\frac12e^{2\rho}q$ and both equations (\ref{uv}) hold. $K(\rho_{uu}-\rho_u^2)$ and $\Phi r_u^2$ vanish at $v=0$ and have the same $v$-derivative by (\ref{cons}), so they agree and (A) is the first equation (\ref{uuvv}). For $Z:=r_{vv}-2\rho_vr_v+T/r$ the other equations give $\partial_u(rZ)=-2r_v(r\rho_{uv}+r_{uv})=0$. By (C), $\Phi=O(s^{-3})$ for bounded $v$, and the same holds for $D\Phi$, $D^2\Phi$; so $\psi,D\psi,D^2\psi,D\mu,\rho_v,\rho_{vv}\to0$ for $s\to\infty$. Since $r(r_{vv}-2\rho_vr_v)=e^\psi(-Dm-\frac12e^\psi fKam/r)$, also $rZ\to0$, so $Z=0$.
+
+\emph{The shell.} The jump of the second equation (\ref{uuvv}) at $v=0$ demands $m=M+K\rho_v$ at $v=0+$ for every $r$. There $m=Mra^{1/2}$ and $2\rho_v=Mra^{3/2}-3KM\int_r^\infty a^{5/2}dr'$ by (A) and (C). The $r$-derivatives of $2(m-M)$ and of $2K\rho_v$ are both $-2KMa^{3/2}$, and both functions tend to $0$.
+\end{proof}
+
+We note $\mu=e^{-\psi}\bigl[M-\frac12\int_r^\infty h\Phi e^{\psi}dr'\bigr]$ from (B). The trace of the Einstein equation gives the scalar curvature $-8\pi T^a{}_a=8e^{-2\rho}\tau_{uv}/r^2=-4Kam/r^3$, by (\ref{rhouv}). From now on we write $K=1$ in proofs.
+
+\begin{lemma}[signs]\label{signs}
+Let a solution be given on the rays $s\ge s_1>1$ for $0\le v<V$. Put $y=r-2m$.
+\begin{enumerate}
+\item[\textup{(i)}] For each $v$ the function $f(v,\cdot)$ has at most one zero $\rA(v)$; then $f<0$ for $r<\rA$ and $f>0$ for $r>\rA$.
+\item[\textup{(ii)}] If $\mu>0$ on the rays $s\ge s_1$ up to the time $v$, then there $\Phi>0$ for positive times, and $\mu_r$ has the sign of $f$. Moreover $T<0$ at each point beyond which $f>0$; there $D\mu<0$; and $Dy>0$ where $f=0$, so rays cross $r=\rA$ only from inside to outside.
+\item[\textup{(iii)}] If for every $v<V$ the zero $\rA(v)$ exists on a ray $s\ge s_1$, then $\mu(v,r)\ge\muA(v)=\frac12(\rA(v)^2-1)^{1/2}>0$ for all $s\ge s_1$, $v<V$.
+\item[\textup{(iv)}] If $\mu>0$, then $\Phi\le3/(r_{\min}^2-1)$, with $r_{\min}$ the smallest radius on the past of the point on its ray. As long as $f\ge0$ on a ray that starts at $s\ge\rA(0+)$, one has $r\ge s$ and $\Phi\le\frac32/(s^2-1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By (B), $y_r=1-f\Phi+2am/r$. Where $f=0$ we have $2m=r$ and $y_r=1+a>0$. So all zeros of $y$ are crossed in the same direction, which is (i). Equation (C) is linear in $\Phi$ with the source $3a^2e^\psi m$; this and (B) give the first part of (ii). By (E), $hT=-\frac32\int_r^\infty he^{2\psi}fma^2dr'<0$ if $f>0$ beyond $r$, and (D) gives $D\mu<0$. By (R) and (\ref{Dmm}),
+\begin{equation}\label{Dy}
+Dy=\tfrac12e^\psi f\bigl(1+2am/r\bigr)-2e^{-\psi}T,
+\end{equation}
+which is positive where $f=0$. (iii) At $v=0$ $\mu=M$, and $\mu\to M$ for $s\to\infty$, uniformly for bounded $v$. If $\mu$ had a zero, there would be a first time $v_0>0$ with a zero. Before $v_0$, (ii) holds, so $\mu(v,\cdot)$ has its minimum at $\rA(v)$, with the value $\hA\rA/2$. By continuity this lower bound holds at $v_0$, a contradiction. (iv) The bracket in (C) is negative if $\Phi>3am/(2m+f/2r)$. For $f\ge0$ this number is at most $\frac32a$. For $f<0$ the denominator is at least $2m(1-\frac1{2r^2})\ge m$. As $\Phi$ starts at $0$, the first bound follows; the second follows since $r$ grows where $f\ge0$.
+\end{proof}
+
+\begin{lemma}[continuation]\label{cont}
+For $s_1>1$ there is a unique maximal solution on the rays $s\ge s_1$, $0\le v<V(s_1)$. Solutions for different $s_1$ agree where both exist, $V$ is non-decreasing, and the set $\{(s_1,v):v<V(s_1)\}$ is open. If $V(s_1)<\infty$ and $\mu>0$ on these rays, then $\inf_{s\ge s_1}r\to1$ along a sequence $v\to V(s_1)$.
+\end{lemma}
+\begin{proof}
+Take $z=r-s$, $\ell=\ln j$, $w=s^2\Phi$ as functions of $s$ in the space of bounded continuous functions on $[s_1,\infty)$. Then $\psi=-\int_s^\infty\Phi j/r\,ds'$ and $\mu=e^{-\psi}[M-\frac12\int_s^\infty h\Phi e^\psi j\,ds']$ are locally Lipschitz functions of $(z,\ell,w)$ as long as $\inf r>1$, and so are the right sides of (C) and (R), since $am=O(s^{-2})$. So there is a unique maximal solution. Only $s'\ge s$ enters at $s$; this gives the agreement and the monotonicity of $V$. After the shift $s=s_1+\sigma$ the equation depends continuously on $s_1$, which gives openness. Derivatives in $s$ satisfy linear equations with bounded coefficients, so the solution is smooth, and $r_s=j$ is preserved. Now let $V=V(s_1)<\infty$, $\mu>0$ and $r\ge1+\dl$. By Lemma~\ref{signs}~(iv) $\Phi$ is bounded, and $\Phi\le\frac32/(s^2-1)$ on the rays with $s\ge\rA(0+)$, which stay outside by (ii); there $s\ge r-V/2$. So $\int\Phi\,dr/r$ is bounded, that is $\psi$; $0<\mu\le Me^{-\psi}$; hence $m$, $z$, $\ell$, $w$ are bounded, and the solution can be continued beyond $V$.
+\end{proof}
+
+\section{Every mass: proof of Theorem \ref{T1}}\label{sec:T1}
+At $v=0$ we have $\mu=M$ and $f=1-2M(r^2-1)^{-1/2}$, with the zero $\rA(0+)=(4M^2+1)^{1/2}$. Let $\vend$ be the supremum of all $v_1$ such that for every $v<v_1$ the zero $\rA(v)$ exists on a ray $\sA(v)$ with $V(\sA(v))>v$. The zero is simple, so $\rA,\sA$ are smooth.
+
+\emph{Step 1: $\sA$ is non-increasing on $[0,\vend)$.} Let $A$ be the set of $v_0$ such that this holds on $[0,v_0]$. $A$ is closed and contains $0$. Let $v_0\in A$. Choose $s_1<\sA(v_0)$ with $V(s_1)>v_0$. For $v\le v_0$ the horizon lies on the ray $\sA(v)\ge\sA(v_0)>s_1$, and by continuity on a ray $>s_1$ also for $v\le v_0+\eta$ with some $\eta>0$. Lemma~\ref{signs}~(iii), (ii) on the rays $s\ge s_1$ shows that rays cross the horizon only outwards up to $v_0+\eta$. So $v_0+\eta\in A$, and $A=[0,\vend)$. Consequently, for every $(s,v)$ with $v<\min(V(s),\vend)$, Lemma~\ref{signs}~(iii) applies on the rays $\ge\min(s,\sA(v))$ and gives $\mu\ge\muA(v)>0$.
+
+\emph{Step 2: all radii $r>1$ are covered.} Let $v_1\le\vend$, $v_1<\infty$, $\rA\ge1+\dl$ on $[0,v_1)$, and $1<\varrho<1+\dl$. We claim: for every $v\le v_1$ there is a ray $s_\varrho(v)$ with $V(s_\varrho(v))>v$ that has the radius $\varrho$ at the time $v$. This is true at $v=0$. If it is true at $v<v_1$, it is true a little later, because inside the horizon rays shrink. Let it be true on $[0,v_2)$, $v_2\le v_1$. The function $s_\varrho$ is non-decreasing and bounded by $\rA(0+)$; let $\sigma$ be its limit at $v_2$. Then $V(\sigma)\ge V(s_\varrho(v))>v$ for all $v<v_2$. If $V(\sigma)=v_2$, then on the rays $s\ge\sigma$ we have $r\ge\varrho$ up to $v_2$ and $\mu\ge\frac12((1+\dl)^2-1)^{1/2}$, which contradicts Lemma~\ref{cont}. So $V(\sigma)>v_2$. On the rays between $s_\varrho(v)$ and $\sigma$ we have $r\ge\varrho$ in the past, so $am$ and hence $j$ are bounded, and $r(\sigma,v)-\varrho=\int_{s_\varrho(v)}^\sigma j\,ds\to0$ for $v\to v_2$. So $\sigma$ has the radius $\varrho$ at $v_2$, and the claim holds at $v_2$. This proves it up to $v_1$.
+
+\emph{Step 3.} If $\vend<\infty$ and $\rA\ge1+\dl$ on $[0,\vend)$, then by Step 2 all radii $r>1$ are covered at $\vend$, with $\mu\ge\frac12((1+\dl)^2-1)^{1/2}$. For $r\to1$ we have $h\to0$, so $f=1-2\mu/hr\to-\infty$, while $f\to1$ at large $r$. So the zero exists at $\vend$ and, by openness, a little later, which contradicts the definition of $\vend$. Hence $\rA\to1$ if $\vend<\infty$ (it decreases, see below). For $v<\vend$ Step 2 with $v_1=v$ shows that the solution exists for all $r>1$. Uniqueness is Lemma~\ref{red} with Lemma~\ref{cont}.
+
+\emph{(a), (c), (d).} Differentiate $2m(v,\rA(v))=\rA(v)$. Where $f=0$ we have $\partial_vm=Dm=e^{-\psi}T$ and $m_r=-a/2$. So $\rA'(1+a)=2e^{-\psA}\TA$, with $1+a=\hA^{-2}$, and (E) gives (\ref{rAprime}). The metric induced on $r=\rA(v)$ is negative in the direction of $v$: $2e^{\psA}\rA'dv^2$. As $r_u<0$ and $r_v=\frac12e^\psi f$, the spheres inside are trapped. (c) is Lemma~\ref{signs}~(ii). (d): the formula was shown above, and $m\ge\muA(v)/h\to\infty$ for $r\to1$.
+
+\emph{(b)} Let $\rA\ge1+\dl$ up to the time $v$. For $r\ge\rA(v)$ the past of the point stays in $r\ge\rA(v)$, so $\Phi\le B:=3/(\rA^2-1)$, and $y_r\ge1-By/r$ with $y(\rA)=0$. Hence $f=y/r\ge\bigl[1-(\rA/r)^{1+B}\bigr]/(1+B)$. With $\psi\ge\psA$, $hm=\mu\ge\hA\rA/2$, $a\ge r^{-2}$ in (\ref{rAprime}),
+\[|\rA'|\ge\tfrac32\hA^2\rA e^{\psA}\int_{\rA}^\infty\frac{f}{r^4}\,dr\ge\frac{\hA^2\,e^{\psA}}{2\rA^2(4+B)} .\]
+Finally, with $r_1=2\rA(0+)$ and (B), $-\psA=\int_{\rA}^\infty\Phi\,dr/r\le B\ln(r_1/\rA)+\int_{r_1}^\infty\frac{2\mu_r}{hfr}\,dr$. For $r\ge r_1$ we have $f\ge\frac1{2(1+B)}$, and $\int\mu_rdr\le M$. So $|\rA'|\ge c(\dl,M)>0$ as long as $\rA\ge1+\dl$. This radius is reached at a finite time, and $\rA\to1$ also if $\vend=\infty$. \qed
+
+\section{Mass loss: proof of Theorem \ref{T2}}\label{sec:T2}
+$K=1$. ``Outside'' means $f\ge0$, ``inside'' $f<0$. For $M\ge11$ $\rA(0+)>22$, so $\vf$ exists by Theorem~\ref{T1}~(b).
+
+\paragraph{Step 0: first bounds.} For $v\le\vf$ we have $\mu\ge\muA\ge\frac12(483)^{1/2}>10.98$ everywhere. On the rays $s\ge\sff$ after $\vf$ we assume $\mu\ge10.5$; Step 6 removes this assumption. Note $m\ge\mu$. Outside $r\ge2m\ge21$, $h\ge0.9988$, $ar^2\le1.0023$, $a^2r^4\le1.0046$. Inside, on $\Dm$, $r\ge10$, $ar^2\le1.0102$, $a^2r^4\le1.0204$, $h\ge0.9949$.
+
+\emph{$\Phi$.} In the proof of Lemma~\ref{signs}~(iv) the critical number is at most $1.51/r^2$ outside and at most $1.5a/(1-\frac1{2r^2})\le1.53/r^2$ inside. So $\Phi\le1.53/r_{\min}^2$. Inside $r_{\min}=r$. Outside $r_{\min}$ is the crossing radius $2m_c$ or $s\ge2m(0,s)$; since $\mu$ falls along the ray and $h$ grows, the mass there was larger than now. So
+\begin{equation}\label{Phi}
+0\le\Phi\le1.53/\min(r,2m)^2,\qquad\text{outside}\quad\Phi\le0.3825/m^2 .
+\end{equation}
+
+\emph{$\psi$.} Let $r_0\ge2m_0$, $m_0=m(v,r_0)$. For $r\ge r_0$, $0\le\mu_r\le0.1913/\mu^2$, so $(\mu^3)_r\le0.574$ and $\mu\ge0.9988m_0$. From $r_0$ to $r_1=\max(r_0,8m_0)$, $\int\Phi\,dr/r\le0.532/m_0^2$. For $r\ge r_1$, $\mu\le m_0+0.00174\,r$, so $2m/r\le0.2536$ (as $h\ge0.9999$ there), and $\Phi=2\mu_r/hf\le2.68\,\mu_r$. With $\mu_1=\mu(r_1)\le1.014m_0$ and $r\ge8m_0+1.742(\mu^3-\mu_1^3)$,
+\begin{align*}
+\int_{r_1}^\infty\frac{\Phi}{r}\,dr&\le2.68\int_{\mu_1}^\infty\frac{d\mu}{8m_0+1.742(\mu^3-\mu_1^3)}\\
+&\le2.68\Bigl[\frac{\ln(1+0.69m_0^2)}{5.213\,m_0^2}+\frac{0.288}{m_0^2}\Bigr]\le2.68\,\frac{0.3838\ln m_0+0.288}{m_0^2},
+\end{align*}
+where we split at $\mu=2\mu_1$ and used $\mu^3-\mu_1^3\ge3\mu_1^2(\mu-\mu_1)$ and $\ge(\mu-\mu_1)^3$. The sum is $(1.31+1.04\ln m_0)/m_0^2$. Inside we add $\int_r^{\rA}1.53\,dr'/r'^3\le0.77/r^2$. This is (b). In particular $|\psi|\le0.042$, $e^{-\psi}\le1.043$, $e^\psi\ge0.958$.
+
+\emph{$T$ outside.} As $fm=m-2m^2/r\le r/8$, (E) gives $0<-T\le\frac32(1.0058)\int_r^\infty\frac{r'}8\frac{dr'}{r'^4}\le0.0944/r^2$. With $\mu(r')\le\mu+0.1913(r'-r)/\mu^2$ and $f\le1$ also $-T\le0.504\,m/r^3+0.0485/(m^2r^2)$.
+
+\emph{$T$ inside.} $hT=\hA\TA+\frac32\int_r^{\rA}he^{2\psi}|f|ma^2dr'$. The two terms have opposite signs. With $|f|\le2m/r'$ and $m(r')\le m(r)$ for $r\le r'\le\rA$ the second gives at most $0.77m^2/r^4$ for $T$; the first at most $1.006\cdot0.0944/\rA^2\le0.39\,m^2/r^4$, since $m\ge\rA/2\ge r/2$. So $|T|\le0.77m^2/r^4$.
+
+\emph{$Dm$.} From (\ref{Dmm}): outside $Dm<0$ and $|Dm|\le1.03\,m/r^3+0.051/(m^2r^2)$; inside $|Dm|\le1.82\,m^2/r^4$.
+
+\paragraph{Step 1: the equation for $P=\Phi-S(r;m)$.} One checks
+\begin{equation}\label{static}
+\tfrac12f\,\partial_rS=-\frac{2m}{r^2}S+\frac{3m}{r^4},\qquad\partial_mS=-\frac{1+x}{8m^3},\qquad S=\frac1{16m^2}+\frac1{4mr}+\frac3{4r^2}.
+\end{equation}
+Put $b=a\bigl(2m+\frac f{2r}\bigr)$. Then $b-\frac{2m}{r^2}=ar^2\,\frac{x^3(1+x)}{16m^3}$, and (C) becomes $DP=-e^\psi bP+e^\psi E$ with
+\begin{equation}\label{E}
+E=-\Bigl(b-\frac{2m}{r^2}\Bigr)S+\frac{3m(2r^2-1)a^2}{r^4}+e^{-\psi}\,\frac{1+x}{8m^3}\,Dm .
+\end{equation}
+\emph{Outside} ($x\le1$) the first term is negative and at most $0.047x^3/m^5$ in absolute value, the third negative and at most $0.0337x^3/m^5+0.00004x^2/m^5$, the second positive and at most $0.0943x^6/m^5$. So $|E|\le0.095\,x^2/m^5$. \emph{Inside} ($x>1$) the bounds are $0.0474$, $0.0957$ and $0.034$ times $x^6/m^5$, the first term being negative and the second positive. So $|E|\le0.13\,x^6/m^5$.
+
+Write $P=P_1+P_2$ with $P_1=0$ at $v=0$, and $DP_2=-e^\psi bP_2$, $P_2=-S(s;m(0,s))$ at $v=0$. As $D\ln(j^2h)=e^\psi b$, $P_2=-\Tr$ with $\Tr$ as in the theorem.
+
+\paragraph{Step 2: comparison.} Let $\Pi=0.39\,m^{-4}+2r^{-4}$. We show $D\Pi+e^\psi b\,\Pi\ge e^\psi|E|$; then $|P_1|\le\Pi$ along each ray.
+
+\emph{Outside} $Dm<0$, $b\ge x^2/2m$ and $D(2r^{-4})=-4e^\psi fr^{-5}$. The left side, divided by $e^\psi x^2/m^5$, is at least $0.195+\frac{x^4}{16}-\frac{x^3(1-x)}8\ge0.191>0.095$ (minimum at $x=\frac12$).
+
+\emph{Inside} $b\ge0.4975\,x^2/m$; the term with $Dm$ is at least $-0.002\,x^4e^\psi/m^5$; $D(2r^{-4})=4e^\psi|f|r^{-5}$. The left side minus $0.13x^6e^\psi/m^5$, divided by $e^\psi/m^5$, is at least
+\[x^2\bigl[0.194-0.002\,x^2-0.125\,x^3+0.0571\,x^4\bigr].\]
+The bracket has its minimum for $x\ge1$ at $x=1.6525\ldots$, with a value above $0.050$. This proves the bound for $P_1$ in (a).
+
+\paragraph{Step 3: rays that come out.} \emph{Claim: as long as $v\le\vf$ and $r\ge10$, a ray with $y\,m\le-\frac14$ at some time keeps this property.} At $ym=-\frac14$ we have $f=y/r\le-1/8m^2$. By the formula for $T$ inside, $-T\le|\TA|\hA/h$, and $\rA^2>r^2\ge4m^2-1$, so $-T\le0.0237/m^2$. By (\ref{Dy}), $Dy\le-\frac{0.958}{16m^2}+2(1.043)\frac{0.0237}{m^2}<-\frac{0.010}{m^2}$, while $|y\,Dm|\le0.0007/m$. So $D(ym)<0$ there. The rays $s\ge\sff$ are outside from some time $\le\vf$ on, and their past has $r\ge22$. So on their past $ym>-\frac14$, that is $x\le1.0012$, and $m\le1.002M$.
+
+\paragraph{Step 4: the transient.} In general $m\le1.02M$ on $\Dm$: outside $\mu\le M$; inside $|\mu_r|\le\frac mr\cdot\frac{1.53}{r^2}$. Let $r\le4m$. Then the whole past of the point has $r\le4m$, because $D(r-4m)>0$ outside. There $D\ln j=e^\psi am\ge0.958/16m\ge0.0587/M$, so $j^{-2}\le e^{-0.117v/M}$. It remains to compare $S(s;m(0,s))$ with $S(r;m)$. If $s\ge1.998M$, then $S(s;m(0,s))\le6.02/16M^2$, while $S(r;m)\ge2.74/16M^2$, as $x\ge\frac12$ outside and $x>1$ inside. If $s<1.998M$, then at $v=0$ $ym=m\,(s-2M/h(s))<-0.49$, the ray stays inside by Step 3, $r\le s$, and $S(s;m(0,s))\le S(r;M)\le1.05\,S(r;m)$, because $S$ falls in both variables. In all cases $\Tr\le2.3\,S(r;m)\,e^{-0.117v/M}$. This proves (a).
+
+Let $s_4$ be the ray with $s_4=4m(0,s_4)$, and let $\sff\le s<s_4$. Let $v_4$ be the time at which this ray has $r=4m$, and $j_4$ the value of $j$ there. With $m\le1.002M$ the rate is $0.0597/M$, so $j\ge e^{0.0597v_4/M}$ from then on. On the curve $r=4m$, where $f=\frac12$ and $m_r\le\frac14\Phi$,
+\[-\frac{ds}{dv_4}=\frac{\frac12e^\psi f-4Dm}{j_4(1-4m_r)}\le\frac{0.2516}{j_4}.\]
+After $v_4$ the mass is at most $m_4$ and $f\ge1-2m_4/r$, so $\ln(j_\infty/j_4)=\int\frac{2am}f\,dr\le1.001\ln2$, where $j_\infty$ is the limit for $v\to\infty$ (Step 5). With $d\ub=-2j_\infty ds$ we get $d\ub/dv_4\le1.008$, so
+\begin{equation}\label{jinf}
+j_\infty^{-2}\le e^{-0.118\,\ub/M}\le e^{-\ub/9M}\qquad(\ub\ge0).
+\end{equation}
+
+\paragraph{Step 5: infinity.} On a ray $s\ge\sff$ we have $r\to\infty$ for $v\to\infty$ (Step 6), $f\to1$, and $am$, $T$, $a^2m$ are integrable in $v$. So $j,\mu,\Phi$ have limits, locally uniformly in $s$, and $-\psi\le\frac1r\int_s^\infty\Phi j\,ds'\to0$. Hence $r_v\to\frac12$ and $e^{2\rho}du\,dv\to d\ub\,dv$ with $d\ub=-2j_\infty ds$: $\ub$ is Bondi's time, and $\mB=\lim m=\lim\mu$. By (B) $d\mB/ds=\frac12j_\infty\Phi_\infty$, so
+\begin{equation}\label{Bondi}
+\frac{d\mB}{d\ub}=-\tfrac14\Phi_\infty,\qquad\Phi_\infty=\frac1{16\mB^2}+P_{1,\infty}-\Tr_\infty,\quad|P_{1,\infty}|\le\frac{0.39}{\mB^4},\quad0\le\Tr_\infty\le\frac{0.376}{M^2}\,e^{-\ub/9M}.
+\end{equation}
+Here we used $x\le1.0012$ at $v=0$ (Step 3) and (\ref{jinf}). This gives (\ref{c1}), with $0.0975$ instead of $\frac1{10}$ in the first term. If $\ub\ge9M\ln(40M^2)$, the second term of (\ref{c1}) is at most $\frac1{400M^4}\le0.0025/\mB^4$, and the sum is at most $\frac1{10\mB^4}=\frac{6.4}{\mB^2}\cdot\frac1{64\mB^2}$: this is (\ref{c3}).
+
+For $s\ge s_4$ we have $\Phi\le1.51/s^2$ and $j_\infty\le2.002$, so $M-\mB(0)\le\int_{s_4}^\infty\frac{1.52}{s^2}ds\le0.38/M$. For (\ref{c2}): $\frac{d\mB^3}{d\ub}=-\frac3{64}+e$ with $|e|\le0.3\,\mB^{-2}+0.3\,e^{-\ub/9M}$. By (\ref{c1}), $\mB^{-2}\le68\bigl(-\frac{d\mB}{d\ub}+\frac1{10M^2}e^{-\ub/9M}\bigr)$, since $6.4/\mB^2\le0.058$. So $\int0.3\,\mB^{-2}d\ub\le20.6M$, $\int0.3e^{-\ub/9M}d\ub\le2.7M$, $M^3-\mB(0)^3\le1.14M$, and the sum is below $25M$.
+
+\paragraph{Step 6: $\mu\ge10.5$ after $\vf$.} Consider a ray $s\ge\sff$ from the time on at which it is outside. Outside, (\ref{Dy}) gives $Dy\ge2e^{-\psi}|T|\ge-2D\mu$ and $Dy\ge Dr$. So $\mu$ loses at most $0.1$ while $y$ grows from $0$ to $0.2$. For $y\ge0.2$, $|d\mu/dr|=2he^{-2\psi}|T|/f\le0.206/(ry)$ and $r\ge y+21$, so the loss is at most $\frac{0.206}{21}\ln(1+\frac{21}{0.2})<0.046$. A ray that crosses the horizon with $\mu\ge10.98$, or starts outside with $\mu=M\ge11$, keeps $\mu>10.83$. So the assumption of Step 0 never fails, $f>0$ persists on these rays, and Lemma~\ref{cont} gives existence for all $v$. As $Dy\ge\frac12e^\psi y/r$ and $y$ grows, $r$ cannot stay bounded; so $r\to\infty$. On the ray $\sff$, $\mu<\muA(\vf)<11$ after the crossing, so $10.8<\mB(\ub(\sff))<11$.
+
+\paragraph{Step 7: the apparent horizon.} By (\ref{rAprime})
+\begin{equation}\label{I}
+\frac{d\mA}{dv}=-\tfrac32\,\hA\,e^{\psA}\,I,\qquad I=\int_{\rA}^\infty h\,e^{2(\psi-\psA)}\,f\,m\,a^2\,dr .
+\end{equation}
+Put $r=\mA z$. If $m$ is replaced by $\mA$ and $h,\hA,e^{2(\psi-\psA)},a^2r^4$ by $1$, then $I=\mA^{-2}\int_2^\infty(1-\frac2z)z^{-4}dz=\frac1{96\mA^2}$, which gives the rate $\frac1{64\mA^2}$. Let $\dl=m-\mA$. From $m_r=\frac12f\Phi-am/r$ and (\ref{Phi}), $-\frac{0.126}{\mA}\le\dl\le\frac{0.193(z-2)}{\mA}$, and
+\[fm-(fm)|_{m=\mA}=\Bigl(1-\frac4z\Bigr)\dl-\frac{2\dl^2}r .\]
+The factor $1-4/z$ changes its sign at $z=4$. Relative to $\frac1{96}$ this contributes at most
+\[96\Bigl[0.126\int_2^4\Bigl(\frac4z-1\Bigr)\frac{dz}{z^4}+0.193\int_4^\infty\Bigl(1-\frac4z\Bigr)(z-2)\frac{dz}{z^4}\Bigr]<0.42\]
+upwards, in units of $1/\mA^2$, and at most $96\bigl[\frac{0.193}{128}+\frac{0.126}{768}\bigr]+0.01<0.18$ downwards. The factor $a^2r^4$ contributes between $0$ and $0.21$, the factor $e^{2(\psi-\psA)}$ between $0$ and $0.45$ (since $\psi-\psA\le0.384\ln(z/2)/\mA^2$, and $\ln(z/2)$ has the mean value $\frac7{12}$), and $h\hA$ between $-0.26$ and $0$. With the products the relative error lies between $-0.45/\mA^2$ and $1.1/\mA^2$, and $\frac{1.1}{64}<\frac1{55}$. This is (d). \qed
+
+\section{The next order}\label{sec:T3}
+\subsection{Proof of (\ref{next}) and (\ref{n1})}
+$K=1$; $C$ denotes absolute constants. To leading order $T=-\frac{x^3}{16m^2}(1-\frac34x)$, $a=r^{-2}$, and (\ref{E}) becomes
+\[E_0=\frac{x^3}{256\,m^5}\Bigl(21x^3-\tfrac32x^2-\tfrac72x-5\Bigr).\]
+The function $P_0=Q(x)/128m^4$ satisfies $\frac12f\partial_rP_0=-\frac{2m}{r^2}P_0+E_0$, that is $\partial_r(f^2P_0)=2fE_0$ at fixed $m$, and is regular at $x=1$. Indeed
+\[(1-x)^2Q=-1+5x^2-x^3-x^4-9x^5+7x^6\]
+has the derivative $-2x(1-x)\bigl(21x^3-\frac32x^2-\frac72x-5\bigr)$. So $P-P_0+\Tr'$ vanishes at $v=0$, and it satisfies the equation of $P$ with $E$ replaced by
+\[E_2=E-E_0-\Bigl(b-\frac{2m}{r^2}\Bigr)P_0-e^{-\psi}\,\partial_mP_0\,Dm .\]
+We claim $|E_2|\le Cx^2/m^7$ outside and $\le Cx^8/m^7$ inside. The last two terms are $O(x^3/m^7)$ and $O(x^2/m^7)$ outside, $O(x^8/m^7)$ inside, by Step 0. In the first two terms of $E$, $ar^2=1+O(r^{-2})$ gives such errors. In the third, $e^{-\psi}Dm=e^{-2\psi}T-\frac12fam/r$, where
+\[h\,e^{-2\psi(r)}T(r)=-\tfrac32\int_r^\infty h\,e^{2(\psi(r')-\psi(r))}fm\,a^2dr'\]
+contains only \emph{differences} of $\psi$, which are $O(m^{-2}\ln(r'/r))$ outside and $O(r^{-2})$ in addition inside; so no logarithm of $m$ appears. The change of $m$ between $r$ and $r'$ is $O(m/r^2+(r'-r)/m^2)$. Thus the error of $e^{-2\psi}T$ is $O(x^2/m^4)$ outside and $O(x^6/m^4)$ inside, which proves the claim. The function $C_1m^{-6}+C_2r^{-6}$ with $C_1\gg C_2\gg C$ is a comparison function, as in Step 2. This proves (\ref{next}). For $r\to\infty$ we have $x\to0$, $Q(0)=-1$, and by (\ref{Bondi})
+\[\frac{d\mB}{d\ub}=-\frac14\Bigl(\frac1{16\mB^2}-\frac1{128\mB^4}\Bigr)+\ldots=-\frac1{64\mB^2}\Bigl(1-\frac1{8\mB^2}\Bigr)+\ldots,\]
+which is (\ref{n1}).
+
+\subsection{Proof of (\ref{n2})}
+We insert (\ref{next}) into (\ref{I}), with $r=\mA z$ and $x=2/z$. The weight $96(1-\frac2z)z^{-4}dz$ is $12x^2(1-x)dx$ on $[0,1]$; it has total mass $1$, and the mean values are $\langle x\rangle=\frac35$, $\langle x^2\rangle=\frac25$, $\langle-\ln x\rangle=\frac7{12}$. In units of $1/\mA^2$ the first corrections are the following.
+
+\smallskip\noindent$\bullet$ $h\hA$: $\ -\frac18-\frac18\langle x^2\rangle=-\frac7{40}$.\qquad$\bullet$ $a^2r^4$: $\ \frac12\langle x^2\rangle=\frac15$.
+
+\smallskip\noindent$\bullet$ $e^{2(\psi-\psA)}$: from $\psi-\psA=\int_{\rA}^rS\,\frac{dr'}{r'}+\ldots=\frac1{16\mA^2}\bigl[-\ln x+\frac72-2x-\frac32x^2\bigr]+\ldots$ we get $\frac18\bigl[\frac7{12}+\frac72-\frac65-\frac35\bigr]=\frac{137}{480}$.
+
+\smallskip\noindent$\bullet$ $m-\mA$: from $m_r=\frac12fS-\frac m{r^3}+\ldots$ we get
+\begin{equation}\label{gz}
+m-\mA=\frac1{32\,\mA}\Bigl(\frac2x-7-2\ln x-2x+7x^2\Bigr)+\ldots ,
+\end{equation}
+and the change $(1-2x)(m-\mA)$ of $fm$ contributes $12\int_0^1(1-2x)x^2\,\frac1{32}(\ldots)\,dx=\frac{12}{32}\bigl(-\frac13+\frac76-\frac1{36}+\frac3{10}-\frac{14}{15}\bigr)=\frac{31}{480}$.
+
+\smallskip\noindent The sum is $-\frac7{40}+\frac15+\frac{137}{480}+\frac{31}{480}=\frac38$.
+
+\emph{The error.} For $z\le\mA^2$ we have $|\Phi-S(r;\mA)|\le Cz\,\mA^{-4}+\Tr$, because $|\partial_mS|\le C/m^3$ and $|m-\mA|\le Cz/\mA$. The first part changes $m-\mA$ by $O(z^2\mA^{-3})$ and $\psi-\psA$ by $O(z\,\mA^{-4})$; with the weight $z^{-4}$ and with the products of first corrections this gives $O(\mA^{-4})$. The part $z>\mA^2$ of the integral is $O(\mA^{-4})$ relative to the whole, as $fm\le r/8$. The transient: $\Tr\le C/M^2$ for $r\ge\rA$, and for $r\le v/5$ it is at most $\frac C{M^2}e^{-cv/M}$ with some $c>0$. Indeed, for $r\le4m$ this is (a) of Theorem~\ref{T2}. A ray with $4m<r\le v/5$ cannot have started outside $r=4m$, since there $Dr\ge0.239$; it left $r=4m$ at a time $v_4\ge v-r/0.239\ge0.16\,v$, by the same bound for $Dr$, and $j\ge e^{0.0597v_4/M}$. So $\Tr$ changes $m-\mA$ at the radius $r$ by at most $Cr/M^2$, and by at most $CrM^{-2}e^{-cv/M}$ if $r\le v/5$. Relative to the whole this is at most
+\[\frac C{M^2}\Bigl(\int_{v/5\mA}^\infty\frac{dz}{z^3}+e^{-cv/M}\Bigr)\le\frac C{M^2}\Bigl(\frac{\mA^2}{v^2}+\frac{M^2}{v^2}\Bigr)\le\frac C{v^2},\]
+and the change of $\psi$ is smaller. This proves (\ref{n2}). \qed
+
+\subsection{The two orders imply each other}\label{sec:cons}
+At a fixed radius, (\ref{Dmm}) and (B) give $\partial_vm=e^{-\psi}T-\frac14e^\psi f^2\Phi$. To leading order the right side is $-\frac1{64m^2}\bigl[(4x^3-3x^4)+(1-4x^3+3x^4)\bigr]=-\frac1{64m^2}$, for \emph{every} $r$: the flux through all spheres is the same. In the next order let $r/\mA=z$ be large, but small compared with $v/\mA$, and let $L=\ln(z/2)$. Suppose that the brackets in (\ref{n1}) and (\ref{n2}) are $1+c_\infty/\mB^2$ and $1+c_{\mathrm A}/\mA^2$. We divide by $-\frac1{64\mA^2}e^{\psA}$ and compare the terms of the order $\mA^{-2}$. By (\ref{gz}) the left side is $c_{\mathrm A}-\frac1{32}(2z-5+2L)$. The right side is $c_\infty-\frac1{16}(z-7+2L)+\frac1{16}(L+\frac72)$, where the second term comes from $m^{-2}$ and the third from $e^{\psi-\psA}$. The terms with $z$ and with $L$ agree, and the constants give
+\[c_{\mathrm A}-c_\infty=\tfrac12 .\]
+This is satisfied by $\frac38$ and $-\frac18$, which were computed independently. The two formulas are one law, seen with two masses and two clocks.
+
+\section{Smaller masses: proof of Proposition \ref{P4}}\label{sec:P4}
+$K=1$. Up to its crossing the ray $s_1$ is inside and shrinks, so $r\ge r_c$ on the rays $s\ge s_1$ until then. After the crossing $f\ge0$ on all these rays as long as $\mu>0$ on them, so $r\ge r_c$ persists, and by (B) $\mu(v,\cdot)$ is smallest on $s_1$. By Lemma~\ref{signs}~(iv) and its proof $\Phi\le\beta:=\frac3{2(r_c^2-1)(1-1/2r_c^2)}$ everywhere on these rays; $\beta\le0.436$. On $s_1$, by (D), (E), (R), with $\psi(r')-\psi(r)\le\beta\ln(r'/r)$ and $fm\le r/8$,
+\[\Bigl|\frac{d\mu}{dr}\Bigr|=\frac3f\int_r^\infty h\,e^{2(\psi(r')-\psi(r))}fm\,a^2\,dr'\le\frac{C_1}{f\,r^2},\qquad C_1=\frac3{16(1-\beta)(1-r_c^{-2})^2}.\]
+By (\ref{Dy}) $Dy\ge2e^{-\psi}|T|\ge2|D\mu|$. So $\mu$ loses at most $y_0/2$ while $y$ grows from $0$ to $y_0$. Afterwards $dr\le dy$, $f=y/r$ and $r\ge\max(r_c,y)$. With $y_0=2C_1/r_c<r_c$ the total loss is at most
+\[\frac{C_1}{r_c}\Bigl(2+\ln\frac{r_c^2}{2C_1}\Bigr).\]
+This decreases in $r_c$: with $q=C_1/r_c$ it is $q(2+\ln\frac{r_c}{2q})$, and $q\,r_c=C_1$ decreases. At $r_c=2.2$ it is below $0.846$, whereas $\mu=\frac12(r_c^2-1)^{1/2}\ge0.979$ at the crossing. So $\mu\ge0.13$ for all times, and Lemma~\ref{cont} gives existence for all $v$. For $r\le\varrho$ we have $\Phi\le\beta$; for $r\ge\varrho$, with $\varrho$ a large multiple of $M+r_c$, $\Phi=2\mu_r/hf\le3\mu_r$ and $\mu\le M$. So $\psi$ is bounded below by a constant that depends only on $M$ and $r_c$, and $Dy\ge\frac12e^\psi y/r$ gives $r\to\infty$. The limits at infinity exist as in Step 5 of Section~\ref{sec:T2}. $\Phi_\infty>0$, because the coefficient of $\Phi$ in (C) is integrable in $v$, and $d\mB/d\ub=-\frac14\Phi_\infty$. \qed
+
+\section{A numerical check}\label{sec:num}
+No proof uses a computer. The program \texttt{check\_model.py} integrates (A), (B), (C), (R) in floating-point arithmetic, with spectral elements in $r$ and a Runge--Kutta method in $v$. The equation (C) needs no boundary data, since rays leave the grid at both ends. The program then puts the computed $r$ and $\rho$ into the four original equations (\ref{uuvv}), (\ref{uv}) by numerical differentiation: the relative residuals are below $10^{-5}$ for $M=12\sK$ (at $v=3M$ and $v=30M$), and at $M=4\sK$ a wrong transport equation (one term left out) raises them by a factor of several thousand. For $M=12\sK$ it follows the solution on the whole domain $\Dm$, until $\mA=11\sK$ at $v=8603\sK$, and later along the rays that come out. Table~\ref{tab} compares it with the bounds. For the next order it gives, for $M=12,24,48$ in units of $\sK$:
+\begin{center}\small
+$(16\mB^2\Phi_\infty/K-1)\,\mB^2/K$ at $\ub\approx80M$:\quad $-0.12487,\ -0.12497,\ -0.12499$\qquad(limit $-\frac18$);\\[2pt]
+$(-\frac{64\mA^2}K\,e^{-\psA}\frac{d\mA}{dv}-1)\,\mA^2/K$ at $v=200M$:\quad $0.37563,\ 0.37511,\ 0.37498$\qquad(limit $\frac38$).
+\end{center}
+For $M=12\sK$, at $v=40M$ and $r=10m$, the transient is still visible: $128m^4(\Phi-KS)/K^2$ is $-2.221$ there, with the term $\Tr$ added it is $-1.2689$, and $Q=-1.2689$. For $M=1$ and $2$ (units $\sK$) the program finds one shrinking horizon, followed down to $1.3\sK$ and $1.6\sK$, and $\Phi>0$; rays that cross near $2.2\sK$ have $\mu\ge0.77\sK$ as far as we followed them, to $r=5.5\sK$ and $4.1\sK$.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{lcc}\hline
+Bound of Theorem \ref{T2}, $M=12\sK$ on all of $\Dm$&&largest quotient\\\hline
+(a) $|P_1|$ against $K^2(0.39m^{-4}+2r^{-4})$&&$0.54$\\
+(a) $\Tr$ against $3KS\,e^{-v/9M}$, $r\le4m$&&$0.35$\\
+(b) $-\psi$&&$0.23$\\
+(c) inequality (\ref{c1})&&$0.11$\\
+(c) $|\eps|$ against $6.4K/\mB^2$ in (\ref{c3})&&$0.02$\\
+(d) inequality (\ref{d})&&$0.32$\\\hline
+\end{tabular}
+\caption{Largest quotient of the computed quantity and its proved bound that was found on the grid, at $274$ values of $v$ (it must be at most $1$).}\label{tab}
+\end{table}
+
+\section{A remark on the full equation}\label{sec:full}
+This section is separate from the theorems. Let now $g$ be any smooth spherically symmetric metric (\ref{metric}) with $G_{ab}=8\pi T_{ab}$, and define $\tau_{ab}=4\pi r^2T_{ab}$ for $a,b\in\{u,v\}$, $\Phi=\tau_{uu}/r_u^2$, $T=\tau_{vv}$, the two-dimensional trace $\vartheta=4\pi r^2(T^u{}_u+T^v{}_v)$ and the tangential pressure $p=T^\theta{}_\theta$. The computation of Lemma~\ref{red} gives the identities
+\begin{align*}
+\psi_r&=\frac\Phi r,\qquad m_r=\tfrac12(f\Phi-\vartheta),\qquad Dm=e^{-\psi}T-\tfrac14e^\psi f\vartheta,\\
+D\Phi&=-2e^\psi\Bigl(\frac m{r^2}+\frac\vartheta{2r}\Bigr)\Phi+e^\psi\bigl(8\pi rp-\tfrac12\vartheta_r\bigr),\qquad T_r=-\tfrac12e^\psi D\vartheta+4\pi rp\,e^{2\psi}f .
+\end{align*}
+(In the model $\vartheta=2Kam/r$ and $p=0$.) So two scalars drive everything: the trace $\vartheta$ and the pressure $p$. This suggests the following conditional statement, for which we give only the idea. \emph{Suppose} that an exact solution of the full semiclassical equation is given for $r\ge1.9m$ in a state with no radiation from past null infinity, and that in it $\vartheta$, its first derivatives and $p$ follow the values of the stationary late-time state on the Schwarzschild metric of the momentary mass with a relative error $\eta$. Then the argument of Section~\ref{sec:T2}, with $KS$ replaced by the outgoing flux of that state, would give all other components and Hawking's law with a relative error of the order $\eta+K/m^2$, after a transient and for the whole time. We do not know whether an exact solution with these properties exists. For the full equation we have only approximate solutions with a proved error bound \cite{I}. An iteration loses two derivatives in each step, because the stress tensor contains four derivatives of the metric; and Lowe and Thorlacius \cite{LT1,LT2} find instabilities in a related equation with four derivatives. The theorems above say that the change of the mass over the long time and the back-reaction do no harm by themselves. They say nothing about these terms.
+
+\section{Questions}\label{sec:quest}
+\begin{enumerate}
+\item Is $\vend$ finite? The lower bound for $|\rA'|$ in Section~\ref{sec:T1} degenerates when $\rA\to\sK$. Numerically the horizon arrives at $\sK$ after a time of about $64M^3/3K$.
+\item What is the constant $C$ in Theorem~\ref{T3}, and what is the rate for masses of the order $\sK$, where the exact solution still exists?
+\item We expect the same method to work for a smooth pulse of light instead of a shell, for other states with $0\le\Phi\le\frac32K/s^2$ at $v=0$, and for the CGHS model. We have not written this down.
+\item Does a scalar field with backscattering, reduced to spherical symmetry, allow a similar argument? There $p$ and $\vartheta$ of Section~\ref{sec:full} have to be controlled.
+\end{enumerate}
+
+\section{Search, status}\label{sec:search}
+\emph{Search.} On 31 December 2026 we looked through these lists of INSPIRE by title, and read the abstracts of what was close: the papers that cite Parentani and Piran \cite{PP} ($131$), Ayal and Piran \cite{AP} ($61$), one of \cite{Lo,HM,HMY} ($115$), one of \cite{Or,DO,LOL} ($53$), and Varadarajan \cite{Va} ($9$); titles that combine words like existence, theorem, rigorous, proof, initial value or characteristic with words for semiclassical gravity, dilaton gravity, back-reaction, Vaidya metrics or trapping horizons since 1992 ($75$); and titles on evaporation, Hawking radiation or semiclassical gravity since October 2026 ($34$). In the public repository OpenRSI-Foundation/physics-commons we searched for the name Polyakov, without a hit. We read \cite{Lo,PP,HMY,Va} in full; of most other papers in Section~\ref{sec:known} we know the abstract only. Later on the same day we looked at the titles on these subjects since 20 November 2026 ($44$), at the papers since 2025 that cite one of \cite{Lo,PP,AP,HM,HMY,Va,Mas} ($57$), and at the titles of $18$ repositories on GitHub, searched physics-commons for the word evaporation, without a hit, and read \cite{DR}. Of three related papers we know only the abstracts: those of Janssen and Verch on Hadamard states on characteristic surfaces and the semiclassical equation (arXiv:2209.00577), of Kontou and Meda on homogeneous collapse as an initial value problem (arXiv:2612.37425), and of Bianchi and Paraizo on balance laws (arXiv:2603.13120). Zenodo, HAL, hexagonmath.org, MathSciNet, zbMATH, theses, and other repositories on GitHub were not searched. We found no theorem of the kind proved here for this model. This search is limited, and we make no claim of priority.
+
+\emph{Status.} This is a preprint. It has not been peer reviewed, and nobody outside the project has checked it. The proofs have not been formalized in a proof assistant. AI tools were used for assistance in all parts of this work: finding and writing the proofs, the program, the literature search, the internal checks and the text. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}\small
+\bibitem{ABCG} J.~Arrechea, C.~Barcel\'o, R.~Carballo-Rubio, L.~J.~Garay, Schwarzschild geometry counterpart in semiclassical gravity, Phys.\ Rev.\ D 101 (2020) 064059, arXiv:1911.03213.
+\bibitem{AK} A.~Ashtekar, B.~Krishnan, Dynamical horizons and their properties, Phys.\ Rev.\ D 68 (2003) 104030, arXiv:gr-qc/0308033.
+\bibitem{APR} A.~Ashtekar, F.~Pretorius, F.~M.~Ramazano\u{g}lu, Surprises in the evaporation of 2-dimensional black holes, Phys.\ Rev.\ Lett.\ 106 (2011) 161303, arXiv:1011.6442.
+\bibitem{APT} S.~Abdolrahimi, D.~N.~Page, C.~Tzounis, Ingoing Eddington--Finkelstein metric of an evaporating black hole, Phys.\ Rev.\ D 100 (2019) 124038, arXiv:1607.05280.
+\bibitem{AP} S.~Ayal, T.~Piran, Spherical collapse of a massless scalar field with semiclassical corrections, Phys.\ Rev.\ D 56 (1997) 4768, arXiv:gr-qc/9704027.
+\bibitem{BBCG} C.~Barcel\'o, V.~Boyanov, R.~Carballo-Rubio, L.~J.~Garay, Black hole inner horizon evaporation in semiclassical gravity, Class.\ Quantum Grav.\ 38 (2021) 125003, arXiv:2011.07331.
+\bibitem{BLSV} C.~Barcel\'o, S.~Liberati, S.~Sonego, M.~Visser, Fate of gravitational collapse in semiclassical gravity, Phys.\ Rev.\ D 77 (2008) 044032, arXiv:0712.1130.
+\bibitem{Ba} J.~M.~Bardeen, Black holes do evaporate thermally, Phys.\ Rev.\ Lett.\ 46 (1981) 382.
+\bibitem{BHS} V.~Boyanov, D.~Hilditch, A.~Semi\~ao, Semiclassical evolution of a dynamically formed spherical black hole with an inner horizon, Class.\ Quantum Grav.\ 43 (2026) 025007, arXiv:2506.04845.
+\bibitem{BR} M.~Buri\'c, V.~Radovanovi\'c, Quantum corrections for anti-evaporating black hole, Phys.\ Rev.\ D 63 (2001) 044020, arXiv:hep-th/0007172.
+\bibitem{CGHS} C.~G.~Callan, S.~B.~Giddings, J.~A.~Harvey, A.~Strominger, Evanescent black holes, Phys.\ Rev.\ D 45 (1992) R1005, arXiv:hep-th/9111056.
+\bibitem{I} A.~Canli, Slow evaporation of a black hole after a prescribed spherical collapse: approximate solutions of the semiclassical Einstein equation up to null infinity, preprint, version 2.0, 30 December 2026, \url{https://github.com/arhancanli/quantavane-slow-evaporation-flat}.
+\bibitem{DFU} P.~C.~W.~Davies, S.~A.~Fulling, W.~G.~Unruh, Energy-momentum tensor near an evaporating black hole, Phys.\ Rev.\ D 13 (1976) 2720.
+\bibitem{DR} S.~Djordjevi\'c, V.~Radovanovi\'c, Collapse scenario and final state of evaporation for Schwarzschild black hole in dimensionally reduced model of dilaton gravity, Phys.\ Rev.\ D 113 (2026) 105010, arXiv:2506.09946.
+\bibitem{DO} L.~Dori, A.~Ori, Finite-mass correction to 2D black-hole evaporation rate, Phys.\ Rev.\ D 85 (2012) 124015, arXiv:1201.6386.
+\bibitem{FFN} A.~Fabbri, S.~Farese, J.~Navarro-Salas, G.~J.~Olmo, H.~Sanchis-Alepuz, Semiclassical zero-temperature corrections to Schwarzschild spacetime and holography, Phys.\ Rev.\ D 73 (2006) 104023, arXiv:hep-th/0512167.
+\bibitem{FN} A.~Fabbri, J.~Navarro-Salas, Modeling Black Hole Evaporation, Imperial College Press, London, 2005.
+\bibitem{Hi1} W.~A.~Hiscock, Models of evaporating black holes, Phys.\ Rev.\ D 23 (1981) 2813.
+\bibitem{Hi2} W.~A.~Hiscock, Models of evaporating black holes. II. Effects of the outgoing created radiation, Phys.\ Rev.\ D 23 (1981) 2823.
+\bibitem{HM} P.-M.~Ho, Y.~Matsuo, On the near-horizon geometry of an evaporating black hole, JHEP 07 (2018) 047, arXiv:1804.04821.
+\bibitem{HMY} P.-M.~Ho, Y.~Matsuo, Y.~Yokokura, Analytic description of semiclassical black-hole geometry, Phys.\ Rev.\ D 102 (2020) 024090, arXiv:1912.12855.
+\bibitem{JKMS} B.~A.~Ju\'arez-Aubry, B.~S.~Kay, T.~Miramontes, D.~Sudarsky, On the initial value problem for semiclassical gravity without and with quantum state collapses, JCAP 01 (2023) 040, arXiv:2205.11671.
+\bibitem{Kai} B.~Kain, Dynamical evolution and stability of quantum corrected Schwarzschild black holes in semiclassical gravity, Phys.\ Rev.\ D 111 (2025) 124057, arXiv:2507.00109.
+\bibitem{LO} A.~Levi, A.~Ori, Two-dimensional semiclassical static black holes: finite-mass correction to the Hawking temperature and outflux, Phys.\ Rev.\ D 88 (2013) 024024, arXiv:1301.0723.
+\bibitem{Lo} D.~A.~Lowe, Semiclassical approach to black hole evaporation, Phys.\ Rev.\ D 47 (1993) 2446, arXiv:hep-th/9209008.
+\bibitem{LOL} D.~A.~Lowe, M.~O'Loughlin, Nonsingular black hole evaporation and ``stable'' remnants, Phys.\ Rev.\ D 48 (1993) 3735, arXiv:hep-th/9305125.
+\bibitem{LT1} D.~A.~Lowe, L.~Thorlacius, Breakdown of semiclassical gravity in four-dimensional black hole evaporation, JHEP 07 (2026) 226, arXiv:2605.00780.
+\bibitem{LT2} D.~A.~Lowe, L.~Thorlacius, Back-reaction and the endpoint of black hole evaporation in four dimensions, arXiv:2612.39598.
+\bibitem{Mas} S.~Massar, The semi-classical back reaction to black hole evaporation, Phys.\ Rev.\ D 52 (1995) 5857, arXiv:gr-qc/9411039.
+\bibitem{MPS} P.~Meda, N.~Pinamonti, D.~Siemssen, Existence and uniqueness of solutions of the semiclassical Einstein equation in cosmological models, Ann.\ Henri Poincar\'e 22 (2021) 3965, arXiv:2007.14665.
+\bibitem{Or} A.~Ori, Approximate solution to the CGHS field equations for two-dimensional evaporating black holes, Phys.\ Rev.\ D 82 (2010) 104009, arXiv:1007.3856.
+\bibitem{PP} R.~Parentani, T.~Piran, The internal geometry of an evaporating black hole, Phys.\ Rev.\ Lett.\ 73 (1994) 2805, arXiv:hep-th/9405007.
+\bibitem{PS} N.~Pinamonti, D.~Siemssen, Global existence of solutions of the semiclassical Einstein equation for cosmological spacetimes, Commun.\ Math.\ Phys.\ 334 (2015) 171, arXiv:1309.6303.
+\bibitem{Pol} A.~M.~Polyakov, Quantum geometry of bosonic strings, Phys.\ Lett.\ B 103 (1981) 207.
+\bibitem{RST} J.~G.~Russo, L.~Susskind, L.~Thorlacius, The endpoint of Hawking radiation, Phys.\ Rev.\ D 46 (1992) 3444, arXiv:hep-th/9206070.
+\bibitem{SP} E.~Sorkin, T.~Piran, Formation and evaporation of charged black holes, Phys.\ Rev.\ D 63 (2001) 124024, arXiv:gr-qc/0103090.
+\bibitem{Tr} S.~P.~Trivedi, Semiclassical extremal black holes, Phys.\ Rev.\ D 47 (1993) 4233, arXiv:hep-th/9211011.
+\bibitem{Va} M.~Varadarajan, Spherical collapse and black hole evaporation, Phys.\ Rev.\ D 111 (2025) 026005, arXiv:2406.09176.
+\end{thebibliography}
+\end{document}
